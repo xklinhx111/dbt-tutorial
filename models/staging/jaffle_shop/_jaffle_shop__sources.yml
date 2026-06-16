@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: jaffle_shop
+    schema: dbt_kngo_raw
+    tables:
+      - name: orders
+        identifier: raw_orders
+      - name: items
+        identifier: raw_items
+      - name: products
+        identifier: raw_products
+      - name: customers
+        identifier: raw_customers
+      - name: stores
+        identifier: raw_stores
+      - name: supplies
+        identifier: raw_supplies
