@@ -3,3 +3,11 @@ dbt_internal_packages/
 logs/
 target/
 .env
+
+# Cles de service account GCP — jamais committer.
+# Le CLAUDE.md du projet les declarait deja comme ignorees ; elles ne
+# l'etaient pas. Constate le 2026-08-11, avant tout commit.
+dbt-*.json
+
+# Artefacts repowise
+.repowise/
