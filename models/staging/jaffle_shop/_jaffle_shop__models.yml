@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_jaffle_shop__customers
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_name
+        data_tests:
+          - not_null
+
+  - name: stg_jaffle_shop__orders
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref("stg_jaffle_shop__customers")
+                field: customer_id
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref("stg_jaffle_shop__stores")
+                field: store_id
+
+  - name: stg_jaffle_shop__supplies
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [supply_id, product_id]
+
+  - name: stg_jaffle_shop__products
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: product_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [jaffle, beverage]
